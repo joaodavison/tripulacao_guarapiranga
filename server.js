@@ -10,7 +10,15 @@ const PUBLIC = path.join(ROOT, "public");
 const DATA = path.join(ROOT, "data");
 fs.mkdirSync(DATA, { recursive: true });
 
-const db = new DatabaseSync(path.join(DATA, "app.db"));
+const databasePath = path.join(DATA, "app.db");
+try {
+  fs.chmodSync(DATA, 0o775);
+  if (fs.existsSync(databasePath)) fs.chmodSync(databasePath, 0o664);
+} catch (error) {
+  console.error(`Não foi possível ajustar as permissões do banco de dados: ${error.message}`);
+}
+
+const db = new DatabaseSync(databasePath);
 db.exec(`
   PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS users (

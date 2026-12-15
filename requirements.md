@@ -11,10 +11,16 @@ Se o usuário não estiver logado, a página inicial deve mostrar opções de ca
 Se o usuário não estiver logado, clicar em um evento no calendário não deve ter efeito.
 
 Para qualquer usuário, mesmo deslogado, o site deve possuir uma função de pesquisa de eventos e de usuários.
+
+Quando o usuário estiver logado, os botões "Cadastrar evento" e "Buscar tripulantes" na página inicial devem ter a mesma cor de fundo.
+
+A imagem de fundo da página inicial deve mostrar mais de um veleiro.
  
 # Cadastro e Login
 
 O site deve permitir o cadastro de usuários com email e senha.
+
+Ao realizar o cadastro, os dados do usuário devem ser gravados no banco de dados e a conta criada deve permitir que ele faça login.
 
 O site deve permitir o login de usuários com email e senha.
 
@@ -42,11 +48,11 @@ Após o preenchimento inicial, esta página do "Estou disponível" ficará dispo
 
 Se o evento possuir mais de um dia, o site deve mostrar check boxes para o usuário informar os dias de disponibilidade.
 
-Se o usuário estiver logado, ao clicar sobre o botão "Tenho barco", o site deve abrir uma página onde ele deve selecionar o barco que possui que participará do evento e terá campos para cadastrar o nome da tripulacao confirmada e a opção de "Buscar tripulação". 
+Se o usuário estiver logado, ao clicar sobre o botão "Tenho barco", o site deve abrir uma página onde ele deve selecionar o barco que possui que participará do evento e informar os nomes da tripulação confirmada em campos de texto individuais. A tela deve exibir inicialmente três campos para nomes e permitir adicionar novos campos.
 
 Após o preenchimento inicial, esta página do "Tenho barco" ficará disponível para visualização e edição.
 
-Se o usuário selecionar "Buscar tripulação", deve abrir a tela de busca por usuários.
+Na tela "Tenho barco", deve haver um botão "Quero buscar tripulação". Ao clicá-lo, os dados do formulário, incluindo o barco e os nomes preenchidos, devem ser salvos antes de abrir a tela de busca por usuários. Se o salvamento falhar, a tela de busca não deve ser aberta.
 
 # Busca de usuários
 

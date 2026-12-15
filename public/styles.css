@@ -142,7 +142,7 @@ button { cursor: pointer; }
   min-height: 390px;
   background:
     linear-gradient(90deg, rgba(5,47,61,.94) 0%, rgba(5,47,61,.72) 48%, rgba(5,47,61,.12) 100%),
-    url("https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1600&h=700&fit=crop") center 58% / cover;
+    url("https://images.unsplash.com/photo-1501771924607-209f42a6e7e4?w=1600&h=700&fit=crop") center 58% / cover;
   display: flex;
   align-items: center;
   color: white;
@@ -251,6 +251,9 @@ textarea { min-height: 110px; resize: vertical; }
 .field { display: grid; gap: 7px; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-weight: 700; font-size: 13px; color: var(--navy); }
+.crew-fields { display: grid; gap: 8px; }
+.crew-fields + .button { justify-self: start; margin-top: 2px; }
+.crew-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .form-card { padding: 24px; max-width: 720px; margin: 0 auto; }
 .modal-backdrop {
   position: fixed;

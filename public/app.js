@@ -144,7 +144,7 @@ async function renderHome() {
       <div class="hero-inner">
         <h1>Encontre sua próxima aventura</h1>
         <p>Conecte tripulantes, organize equipes e participe das melhores competições de vela na Represa de Guarapiranga.</p>
-        ${currentUser ? `<div class="hero-actions"><button class="button primary" data-route="event-create">Cadastrar evento</button><button class="button ghost" data-route="users">Buscar tripulantes</button></div>` : `<div class="hero-actions"><button class="button primary" data-open="register">Criar minha conta</button><button class="button ghost" data-open="login">Já tenho cadastro</button></div>`}
+        ${currentUser ? `<div class="hero-actions"><button class="button primary" data-route="event-create">Cadastrar evento</button><button class="button primary" data-route="users">Buscar tripulantes</button></div>` : `<div class="hero-actions"><button class="button primary" data-open="register">Criar minha conta</button><button class="button ghost" data-open="login">Já tenho cadastro</button></div>`}
       </div>
     </section>
     <section class="content dashboard-grid">
@@ -475,22 +475,47 @@ async function openBoatEntryModal(eventData) {
   try {
     const data = await api("/api/boats");
     const existing = eventData.myBoatEntry;
+    const crewNames = existing?.confirmed_crew
+      ? existing.confirmed_crew.split(",").map((name) => name.trim()).filter(Boolean)
+      : [];
+    while (crewNames.length < 3) crewNames.push("");
     openModal(`
       <div class="modal-head"><h2>Tenho barco</h2><button class="close-button">×</button></div>
       ${data.boats.length ? `
         <form id="boatEntryForm" class="form-grid">
           <div class="field full"><label for="boatEntry">Meu barco</label><select id="boatEntry" name="boatId" required>${data.boats.map((boat) => `<option value="${boat.id}" ${existing?.boat_id === boat.id ? "selected" : ""}>${esc(boat.name)} — ${esc(boat.model || "")}</option>`).join("")}</select></div>
-          <div class="field full"><label for="confirmedCrew">Tripulação confirmada</label><textarea id="confirmedCrew" name="confirmedCrew" placeholder="Separe os nomes por vírgula">${esc(existing?.confirmed_crew || "")}</textarea></div>
-          <div class="field full"><label><input type="checkbox" name="lookingForCrew" ${existing?.looking_for_crew ? "checked" : ""} style="width:16px;min-height:16px"> Quero buscar tripulação</label></div>
-          <button class="button primary" type="submit">${existing ? "Salvar alterações" : "Confirmar participação"}</button>
+          <div class="field full">
+            <label>Tripulação confirmada</label>
+            <div id="confirmedCrewFields" class="crew-fields">
+              ${crewNames.map((name, index) => `<input type="text" name="crewMember" value="${esc(name)}" placeholder="Nome do tripulante ${index + 1}" aria-label="Nome do tripulante ${index + 1}">`).join("")}
+            </div>
+            <button type="button" class="button ghost small" id="addCrewField">+ Criar novo tripulante</button>
+          </div>
+          <div class="field full crew-form-actions">
+            <button class="button primary" type="submit" name="action" value="save">${existing ? "Salvar alterações" : "Confirmar participação"}</button>
+            <button class="button secondary" type="submit" name="action" value="searchCrew">Quero buscar tripulação</button>
+          </div>
         </form>
       ` : `<p class="empty">Você ainda não cadastrou um barco.</p><button class="button primary" id="modalAddBoat">Cadastrar barco</button>`}
     `);
     document.getElementById("modalAddBoat")?.addEventListener("click", openBoatModal);
+    document.getElementById("addCrewField")?.addEventListener("click", () => {
+      const fields = document.getElementById("confirmedCrewFields");
+      const nextNumber = fields.querySelectorAll('input[name="crewMember"]').length + 1;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.name = "crewMember";
+      input.placeholder = `Nome do tripulante ${nextNumber}`;
+      input.setAttribute("aria-label", `Nome do tripulante ${nextNumber}`);
+      fields.appendChild(input);
+      input.focus();
+    });
     document.getElementById("boatEntryForm")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
-      const body = { eventId: eventData.event.id, boatId: Number(formData.get("boatId")), confirmedCrew: formData.get("confirmedCrew"), lookingForCrew: formData.has("lookingForCrew") };
+      const lookingForCrew = event.submitter?.value === "searchCrew";
+      const confirmedCrew = formData.getAll("crewMember").map((name) => String(name).trim()).filter(Boolean).join(", ");
+      const body = { eventId: eventData.event.id, boatId: Number(formData.get("boatId")), confirmedCrew, lookingForCrew };
       try {
         await api("/api/boat-entry", { method: "POST", body: JSON.stringify(body) });
         closeModal();
