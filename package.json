@@ -1,0 +1,14 @@
+{
+  "name": "tripulacao-guarapiranga",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site para organizar tripulacoes e eventos de vela",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

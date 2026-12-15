@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063d50">
+  <title>Tripulação Guarapiranga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBrand" aria-label="Ir para início">
+      <span class="brand-mark">TG</span>
+      <span><strong>TRIPULAÇÃO</strong><small>GUARAPIRANGA</small></span>
+    </button>
+    <nav class="main-nav">
+      <button data-route="calendar" class="nav-link">Calendário</button>
+      <button data-route="users" class="nav-link">Tripulantes</button>
+      <button data-route="events" class="nav-link">Eventos</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button notification-button" id="notificationButton" aria-label="Notificações" hidden>
+        <span>♢</span><b id="notificationCount">0</b>
+      </button>
+      <button class="button ghost small" id="loginButton">Entrar</button>
+      <button class="button primary small" id="registerButton">Cadastrar</button>
+      <button class="profile-button" id="profileButton" hidden>
+        <span class="avatar" id="headerAvatar"></span>
+        <span id="headerName"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal-backdrop" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

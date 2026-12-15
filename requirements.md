@@ -8,6 +8,8 @@ O site deve possuir uma tematica relacionada a competição de veleiros.
 
 Se o usuário não estiver logado, a página inicial deve mostrar opções de cadastro e login, o calendario de eventos do mês atual e um texto pedindo para logar para poder utilizar o site.
 
+Se o usuário não estiver logado, clicar em um evento no calendário não deve ter efeito.
+
 Para qualquer usuário, mesmo deslogado, o site deve possuir uma função de pesquisa de eventos e de usuários.
  
 # Cadastro e Login
